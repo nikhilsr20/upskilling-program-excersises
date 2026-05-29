@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: #f7f0ff;
+  color: #251533;
+}
+
+main {
+  max-width: 720px;
+  margin: 56px auto;
+  padding: 32px;
+}
+
+h1 {
+  font-size: 42px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.description {
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.note {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+}

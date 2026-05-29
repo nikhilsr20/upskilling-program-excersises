@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 12 - AJAX and Fetch API</title>
+</head>
+<body>
+  <h1>Mock Registration Submit</h1>
+  <form id="ajaxForm">
+    <input name="name" placeholder="Name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <select name="event" required>
+      <option value="">Select event</option>
+      <option>Health Camp</option>
+      <option>Music Evening</option>
+    </select>
+    <button type="submit">Send Registration</button>
+  </form>
+  <p id="message"></p>
+
+  <script>
+    document.getElementById("ajaxForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const form = event.target;
+      const payload = {
+        name: form.elements.name.value,
+        email: form.elements.email.value,
+        event: form.elements.event.value
+      };
+
+      document.getElementById("message").textContent = "Sending registration...";
+
+      setTimeout(function () {
+        fetch("data:application/json," + encodeURIComponent(JSON.stringify({ ok: true })), {
+          method: "POST",
+          body: JSON.stringify(payload)
+        })
+          .then((response) => response.json())
+          .then(() => {
+            document.getElementById("message").textContent = "Registration sent successfully.";
+          })
+          .catch(() => {
+            document.getElementById("message").textContent = "Registration failed. Please try again.";
+          });
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

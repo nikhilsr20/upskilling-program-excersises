@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 02 - Data Types and Operators</title>
+</head>
+<body>
+  <h1>Event Details</h1>
+  <p id="eventInfo"></p>
+  <button id="registerBtn">Register</button>
+  <p>Available seats: <span id="seatCount"></span></p>
+
+  <script>
+    const eventName = "Community Music Evening";
+    const eventDate = "2026-06-18";
+    let availableSeats = 5;
+
+    document.getElementById("eventInfo").textContent = `${eventName} will be held on ${eventDate}.`;
+    document.getElementById("seatCount").textContent = availableSeats;
+
+    document.getElementById("registerBtn").onclick = function () {
+      if (availableSeats > 0) {
+        availableSeats--;
+        document.getElementById("seatCount").textContent = availableSeats;
+      }
+    };
+  </script>
+</body>
+</html>

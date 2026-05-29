@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Feedback Handling</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 720px;
+      margin: 32px auto;
+      background-color: #fffaf0;
+    }
+
+    label,
+    textarea,
+    select,
+    input,
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    img {
+      width: 220px;
+      margin-top: 16px;
+      border: 3px solid #f59e0b;
+      cursor: zoom-in;
+    }
+
+    .large {
+      width: 420px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Event Feedback</h1>
+
+  <label for="phone">Phone Number</label>
+  <input id="phone" type="tel" placeholder="10 digit number" onblur="validatePhone()">
+  <p id="phoneMessage"></p>
+
+  <label for="eventSelect">Select Event</label>
+  <select id="eventSelect" onchange="showFee()">
+    <option value="">Choose event</option>
+    <option value="Free">Health Camp</option>
+    <option value="Rs. 100">Music Evening</option>
+    <option value="Rs. 50">Workshop</option>
+  </select>
+  <p id="feeMessage"></p>
+
+  <textarea id="feedback" rows="5" placeholder="Type feedback" onkeyup="countCharacters()"></textarea>
+  <p>Characters typed: <span id="charCount">0</span></p>
+
+  <button type="button" onclick="submitFeedback()">Submit Feedback</button>
+  <p id="submitMessage"></p>
+
+  <img id="eventImage" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80" alt="Community event" ondblclick="enlargeImage()">
+
+  <script>
+    function validatePhone() {
+      const phone = document.getElementById("phone").value;
+      document.getElementById("phoneMessage").textContent = /^\d{10}$/.test(phone)
+        ? "Phone number is valid."
+        : "Please enter a valid 10 digit phone number.";
+    }
+
+    function showFee() {
+      const fee = document.getElementById("eventSelect").value;
+      document.getElementById("feeMessage").textContent = fee ? `Selected event fee: ${fee}` : "";
+    }
+
+    function submitFeedback() {
+      document.getElementById("submitMessage").textContent = "Thank you for your feedback.";
+    }
+
+    function enlargeImage() {
+      document.getElementById("eventImage").classList.toggle("large");
+    }
+
+    function countCharacters() {
+      document.getElementById("charCount").textContent = document.getElementById("feedback").value.length;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* Header styles */
+.site-header {
+  padding: 32px;
+  text-align: center;
+  background: #124734;
+  color: white;
+}
+
+/* Event card styles */
+.event-card {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 24px;
+  border: 2px solid #b6d7c8;
+  border-radius: 8px;
+  background: white;
+}
+
+/* Button styles */
+.cta-button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+}

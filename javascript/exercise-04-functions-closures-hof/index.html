@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 04 - Functions and Closures</title>
+</head>
+<body>
+  <h1>Event Operations</h1>
+  <pre id="output"></pre>
+
+  <script>
+    const events = [];
+
+    function addEvent(name, category, seats) {
+      events.push({ name, category, seats });
+    }
+
+    function registerUser(eventName) {
+      const eventItem = events.find((event) => event.name === eventName);
+      if (eventItem && eventItem.seats > 0) {
+        eventItem.seats--;
+        return true;
+      }
+      return false;
+    }
+
+    function filterEventsByCategory(category, callback) {
+      return events.filter((event) => callback(event, category));
+    }
+
+    function createCategoryRegistrationCounter() {
+      let total = 0;
+      return function () {
+        total++;
+        return total;
+      };
+    }
+
+    addEvent("Baking Workshop", "Workshop", 15);
+    addEvent("Music Evening", "Music", 30);
+    addEvent("Guitar Night", "Music", 12);
+
+    const countMusicRegistration = createCategoryRegistrationCounter();
+    registerUser("Music Evening");
+    const totalMusicRegistrations = countMusicRegistration();
+
+    const musicEvents = filterEventsByCategory("Music", (event, category) => event.category === category);
+
+    document.getElementById("output").textContent = JSON.stringify({
+      events,
+      musicEvents,
+      totalMusicRegistrations
+    }, null, 2);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"scripts":{"build:css":"sass scss/custom.scss css/custom.css"},"dependencies":{"bootstrap":"latest","sass":"latest"},"devDependencies":{}}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 11 - Working with Forms</title>
+</head>
+<body>
+  <h1>Event Sign-up</h1>
+  <form id="registrationForm">
+    <label>Name <input name="name" type="text"></label>
+    <span id="nameError"></span>
+    <br>
+    <label>Email <input name="email" type="email"></label>
+    <span id="emailError"></span>
+    <br>
+    <label>Event
+      <select name="event">
+        <option value="">Select event</option>
+        <option>Health Camp</option>
+        <option>Music Evening</option>
+      </select>
+    </label>
+    <span id="eventError"></span>
+    <br>
+    <button type="submit">Register</button>
+  </form>
+  <p id="success"></p>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = event.target;
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const selectedEvent = form.elements.event.value;
+      let valid = true;
+
+      document.getElementById("nameError").textContent = "";
+      document.getElementById("emailError").textContent = "";
+      document.getElementById("eventError").textContent = "";
+
+      if (!name) {
+        document.getElementById("nameError").textContent = " Name is required.";
+        valid = false;
+      }
+
+      if (!email.includes("@")) {
+        document.getElementById("emailError").textContent = " Valid email is required.";
+        valid = false;
+      }
+
+      if (!selectedEvent) {
+        document.getElementById("eventError").textContent = " Please select an event.";
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById("success").textContent = `${name}, you are registered for ${selectedEvent}.`;
+      }
+    });
+  </script>
+</body>
+</html>

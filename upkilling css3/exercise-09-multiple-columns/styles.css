@@ -1,0 +1,18 @@
+body {
+  font-family: Georgia, serif;
+  background-color: #fffaf0;
+  color: #2d2218;
+}
+
+main {
+  max-width: 860px;
+  margin: 48px auto;
+  padding: 24px;
+}
+
+.news-article {
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid gray;
+  line-height: 1.7;
+}

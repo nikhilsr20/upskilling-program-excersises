@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debugging with Chrome DevTools</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8fafc;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 24px;
+      background-color: white;
+      border: 1px solid #cbd5e1;
+    }
+
+    .debug-box {
+      padding: 16px;
+      background-color: #e0f2fe;
+      border: 2px solid #0284c7;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Debugging Practice Page</h1>
+    <div class="debug-box">
+      <p>Inspect this box and modify styles live in DevTools.</p>
+      <button type="button" onclick="calculateSeats()">Run Script</button>
+    </div>
+    <p id="result"></p>
+  </main>
+
+  <script>
+    console.log("Debugging practice page loaded.");
+
+    function calculateSeats() {
+      const totalSeats = 120;
+      const bookedSeats = 47;
+      const availableSeats = totalSeats - bookedSeats;
+
+      console.log("Total seats:", totalSeats);
+      console.log("Booked seats:", bookedSeats);
+      console.log("Available seats:", availableSeats);
+
+      document.getElementById("result").textContent = `Available seats: ${availableSeats}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 10 - Modern JavaScript Features</title>
+</head>
+<body>
+  <h1>Modern JavaScript</h1>
+  <pre id="output"></pre>
+
+  <script>
+    const events = [
+      { name: "Health Camp", category: "Service", seats: 20 },
+      { name: "Music Evening", category: "Music", seats: 50 }
+    ];
+
+    function formatEvent(eventItem, prefix = "Event") {
+      const { name, category, seats } = eventItem;
+      return `${prefix}: ${name} (${category}) - ${seats} seats`;
+    }
+
+    const clonedEvents = [...events];
+    const filteredEvents = clonedEvents.filter(({ seats }) => seats > 25);
+
+    document.getElementById("output").textContent = filteredEvents.map((eventItem) => formatEvent(eventItem)).join("\n");
+  </script>
+</body>
+</html>

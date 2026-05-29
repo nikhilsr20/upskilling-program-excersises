@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 09 - Async JavaScript</title>
+</head>
+<body>
+  <h1>Async Event Loading</h1>
+  <button id="loadThen">Load with .then()</button>
+  <button id="loadAsync">Load with async/await</button>
+  <p id="spinner" hidden>Loading...</p>
+  <ul id="events"></ul>
+
+  <script>
+    const mockEndpoint = "data:application/json," + encodeURIComponent(JSON.stringify([
+      { name: "Health Camp" },
+      { name: "Music Evening" },
+      { name: "Workshop" }
+    ]));
+
+    function render(events) {
+      document.getElementById("events").innerHTML = events.map((eventItem) => `<li>${eventItem.name}</li>`).join("");
+    }
+
+    document.getElementById("loadThen").onclick = function () {
+      document.getElementById("spinner").hidden = false;
+      fetch(mockEndpoint)
+        .then((response) => response.json())
+        .then(render)
+        .catch((error) => console.error(error))
+        .finally(() => {
+          document.getElementById("spinner").hidden = true;
+        });
+    };
+
+    document.getElementById("loadAsync").onclick = async function () {
+      document.getElementById("spinner").hidden = false;
+      try {
+        const response = await fetch(mockEndpoint);
+        const events = await response.json();
+        render(events);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        document.getElementById("spinner").hidden = true;
+      }
+    };
+  </script>
+</body>
+</html>

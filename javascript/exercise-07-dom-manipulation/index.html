@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 07 - DOM Manipulation</title>
+</head>
+<body>
+  <h1>Dynamic Event Cards</h1>
+  <div id="eventList"></div>
+
+  <script>
+    const events = [
+      { name: "Health Camp", seats: 3 },
+      { name: "Music Evening", seats: 2 }
+    ];
+
+    const eventList = document.querySelector("#eventList");
+
+    function renderEvents() {
+      eventList.innerHTML = "";
+      events.forEach((eventItem) => {
+        const card = document.createElement("article");
+        const title = document.createElement("h2");
+        const seats = document.createElement("p");
+        const registerButton = document.createElement("button");
+        const cancelButton = document.createElement("button");
+
+        title.textContent = eventItem.name;
+        seats.textContent = `Seats: ${eventItem.seats}`;
+        registerButton.textContent = "Register";
+        cancelButton.textContent = "Cancel";
+
+        registerButton.onclick = function () {
+          if (eventItem.seats > 0) eventItem.seats--;
+          renderEvents();
+        };
+
+        cancelButton.onclick = function () {
+          eventItem.seats++;
+          renderEvents();
+        };
+
+        card.append(title, seats, registerButton, cancelButton);
+        eventList.appendChild(card);
+      });
+    }
+
+    renderEvents();
+  </script>
+</body>
+</html>

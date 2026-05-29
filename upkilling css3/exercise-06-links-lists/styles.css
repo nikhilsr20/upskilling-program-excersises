@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5fbff;
+}
+
+nav {
+  padding: 16px;
+  background-color: #17324d;
+}
+
+.nav-menu {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  list-style-position: outside;
+  display: flex;
+  gap: 16px;
+}
+
+li {
+  margin: 8px 0;
+  padding: 6px;
+}
+
+a:link {
+  color: #c7f9ff;
+}
+
+a:visited {
+  color: #d6c2ff;
+}
+
+a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #ffd166;
+}
+
+.category-list {
+  list-style-type: square;
+  list-style-position: inside;
+  padding: 24px;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 13 - Debugging and Testing</title>
+</head>
+<body>
+  <h1>Debug Registration</h1>
+  <form id="debugForm">
+    <input name="name" placeholder="Name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <button type="submit">Submit</button>
+  </form>
+  <pre id="log"></pre>
+
+  <script>
+    document.getElementById("debugForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      console.log("Step 1: form submit event fired");
+
+      const payload = {
+        name: event.target.elements.name.value,
+        email: event.target.elements.email.value
+      };
+
+      console.log("Step 2: payload created", payload);
+      document.getElementById("log").textContent = JSON.stringify(payload, null, 2);
+
+      fetch("data:application/json," + encodeURIComponent(JSON.stringify({ received: payload })))
+        .then((response) => response.json())
+        .then((data) => {
+          console.log("Step 3: mock fetch completed", data);
+        })
+        .catch((error) => {
+          console.error("Step 4: fetch failed", error);
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 14 - jQuery and Frameworks</title>
+  <style>
+    .event-card {
+      display: none;
+      padding: 16px;
+      margin-top: 16px;
+      background-color: #eef2ff;
+      border: 1px solid #818cf8;
+    }
+  </style>
+</head>
+<body>
+  <h1>jQuery-style DOM Tasks</h1>
+  <button id="registerBtn">Register</button>
+  <button id="hideBtn">Hide Card</button>
+  <article class="event-card">
+    <h2>Music Evening</h2>
+    <p>Registration successful.</p>
+  </article>
+  <p>Framework benefit: React or Vue helps build larger apps with reusable components and predictable state updates.</p>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    if (window.jQuery) {
+      $("#registerBtn").click(function () {
+        $(".event-card").fadeIn();
+      });
+
+      $("#hideBtn").click(function () {
+        $(".event-card").fadeOut();
+      });
+    } else {
+      const card = document.querySelector(".event-card");
+      document.getElementById("registerBtn").onclick = function () {
+        card.style.display = "block";
+      };
+      document.getElementById("hideBtn").onclick = function () {
+        card.style.display = "none";
+      };
+    }
+  </script>
+</body>
+</html>

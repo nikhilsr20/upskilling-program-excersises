@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geolocation for Event Mapping</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 620px;
+      margin: 40px auto;
+      background-color: #eef2ff;
+    }
+
+    button {
+      padding: 12px 18px;
+      border: 0;
+      background-color: #4f46e5;
+      color: white;
+      cursor: pointer;
+    }
+
+    #locationOutput {
+      margin-top: 18px;
+      padding: 16px;
+      background-color: white;
+      border: 1px solid #c7d2fe;
+    }
+  </style>
+</head>
+<body>
+  <h1>Find Nearby Events</h1>
+  <button type="button" onclick="findNearbyEvents()">Find Nearby Events</button>
+  <div id="locationOutput">Coordinates will appear here.</div>
+
+  <script>
+    function findNearbyEvents() {
+      const output = document.getElementById("locationOutput");
+
+      if (!navigator.geolocation) {
+        output.textContent = "Geolocation is not supported by this browser.";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          output.innerHTML = `
+            Latitude: ${position.coords.latitude}<br>
+            Longitude: ${position.coords.longitude}<br>
+            Accuracy: ${position.coords.accuracy} meters
+          `;
+        },
+        function (error) {
+          if (error.code === error.PERMISSION_DENIED) {
+            output.textContent = "Permission denied. Please allow location access.";
+          } else if (error.code === error.TIMEOUT) {
+            output.textContent = "Location request timed out.";
+          } else {
+            output.textContent = "Unable to fetch your location.";
+          }
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 5000,
+          maximumAge: 0
+        }
+      );
+    }
+  </script>
+</body>
+</html>

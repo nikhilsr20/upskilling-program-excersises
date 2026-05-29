@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 08 - Event Handling</title>
+</head>
+<body>
+  <h1>Interactive Events</h1>
+  <label for="category">Filter by category</label>
+  <select id="category" onchange="filterEvents()">
+    <option value="All">All</option>
+    <option value="Music">Music</option>
+    <option value="Workshop">Workshop</option>
+  </select>
+
+  <input id="search" type="search" placeholder="Search by name" onkeydown="searchEvents()">
+  <div id="events"></div>
+
+  <script>
+    const events = [
+      { name: "Music Evening", category: "Music", seats: 4 },
+      { name: "Baking Workshop", category: "Workshop", seats: 8 },
+      { name: "Guitar Jam", category: "Music", seats: 6 }
+    ];
+
+    function render(list) {
+      document.getElementById("events").innerHTML = list.map((eventItem, index) => `
+        <article>
+          <h2>${eventItem.name}</h2>
+          <p>${eventItem.category} | Seats: <span id="seats-${index}">${eventItem.seats}</span></p>
+          <button onclick="register(${index})">Register</button>
+        </article>
+      `).join("");
+    }
+
+    function register(index) {
+      if (events[index].seats > 0) {
+        events[index].seats--;
+        filterEvents();
+      }
+    }
+
+    function filterEvents() {
+      const category = document.getElementById("category").value;
+      const list = category === "All" ? events : events.filter((eventItem) => eventItem.category === category);
+      render(list);
+    }
+
+    function searchEvents() {
+      setTimeout(() => {
+        const term = document.getElementById("search").value.toLowerCase();
+        render(events.filter((eventItem) => eventItem.name.toLowerCase().includes(term)));
+      }, 0);
+    }
+
+    render(events);
+  </script>
+</body>
+</html>

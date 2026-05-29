@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 03 - Conditions and Error Handling</title>
+</head>
+<body>
+  <h1>Valid Upcoming Events</h1>
+  <div id="events"></div>
+
+  <script>
+    const events = [
+      { name: "Health Camp", date: "2026-06-15", seats: 20 },
+      { name: "Past Cleanup", date: "2025-01-10", seats: 10 },
+      { name: "Full Workshop", date: "2026-07-01", seats: 0 }
+    ];
+
+    const today = new Date("2026-05-29");
+    const container = document.getElementById("events");
+
+    events.forEach(function (eventItem) {
+      const eventDate = new Date(eventItem.date);
+      if (eventDate >= today && eventItem.seats > 0) {
+        const card = document.createElement("article");
+        card.innerHTML = `<h2>${eventItem.name}</h2><p>${eventItem.seats} seats available</p>`;
+        container.appendChild(card);
+      }
+    });
+
+    function register(eventItem) {
+      try {
+        if (!eventItem) {
+          throw new Error("Invalid event selected.");
+        }
+        if (eventItem.seats <= 0) {
+          throw new Error("No seats available.");
+        }
+        eventItem.seats--;
+      } catch (error) {
+        console.error(error.message);
+      }
+    }
+
+    register(events[0]);
+  </script>
+</body>
+</html>

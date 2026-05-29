@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #172033;
+}
+
+.debug-layout {
+  width: 90%;
+  margin: 48px auto;
+  display: flex;
+  gap: 24px;
+}
+
+.panel {
+  flex: 1;
+  padding: 24px;
+  border: 2px solid #94a3b8;
+  background-color: white;
+}
+
+.warning {
+  background-color: #fff7ed;
+}
+
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+}
+
+@media (max-width: 700px) {
+  .debug-layout {
+    flex-direction: column;
+  }
+}

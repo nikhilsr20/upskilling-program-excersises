@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Invite</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      background-color: #f7f7ff;
+    }
+
+    video,
+    textarea {
+      width: 100%;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Community Event Video Invite</h1>
+  <video controls oncanplay="videoReady()">
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <p id="videoMessage"></p>
+
+  <label for="notes">Registration Notes</label>
+  <textarea id="notes" rows="4" placeholder="Type notes before leaving"></textarea>
+
+  <script>
+    let formChanged = false;
+
+    document.getElementById("notes").addEventListener("input", function () {
+      formChanged = true;
+    });
+
+    function videoReady() {
+      document.getElementById("videoMessage").textContent = "Video ready to play";
+    }
+
+    window.onbeforeunload = function () {
+      if (formChanged) {
+        return "You have unfinished notes on this page.";
+      }
+    };
+  </script>
+</body>
+</html>
